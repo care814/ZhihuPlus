@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
   "default_locale": "zh_CN",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "permissions": ["storage"],
   "background": {"service_worker": "check.js"},
   "minimum_chrome_version": "111",
