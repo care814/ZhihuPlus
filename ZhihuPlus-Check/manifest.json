@@ -1,14 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "知乎+ · 沉浸阅读",
+  "name": "__MSG_extensionName__",
+  "default_locale": "zh_CN",
   "version": "0.8.1",
   "permissions": ["storage"],
   "background": {"service_worker": "check.js"},
   "minimum_chrome_version": "111",
   "icons": {"16":"icon16.png","32":"icon32.png","48":"icon48.png","128":"icon128.png"},
-  "description": "为知乎网页版提供居中阅读、可收起的侧栏、评论预览、文章类型与付费线索提示。第三方独立扩展。",
+  "description": "__MSG_extensionDescription__",
   "action": {
-    "default_title": "知乎+ · 沉浸阅读",
+    "default_title": "__MSG_extensionName__",
     "default_popup": "popup.html"
   },
   "content_scripts": [
