@@ -1,6 +1,10 @@
 /* 用链接上的伪元素显示类型，不改标题文本、点击目标或卡片布局。 */
-:is(.TopstoryItem-isRecommend,[data-zhp-column-post]) .ContentItem-title a[data-zhp-label]::before {
-  content: attr(data-zhp-label);
+/* 搜索只按结果类型显示标签，不参与推荐页的付费提示统计和折角操作。 */
+[data-zhp-layout="search"] .SearchResult-Card .AnswerItem > .ContentItem-title { --zhp-kind:"回答"; }
+[data-zhp-layout="search"] .SearchResult-Card .ArticleItem > .ContentItem-title { --zhp-kind:"专栏"; }
+:is(.TopstoryItem-isRecommend,[data-zhp-column-post]) .ContentItem-title a[data-zhp-label]::before,
+[data-zhp-layout="search"] .SearchResult-Card :is(.AnswerItem,.ArticleItem) > .ContentItem-title a[href]::before {
+  content: var(--zhp-kind,attr(data-zhp-label));
   display: inline-block;
   box-sizing: border-box;
   vertical-align: 2px;
@@ -23,14 +27,16 @@
   vertical-align: 3px;
 }
 @media (max-width: 650px) {
-  :is(.TopstoryItem-isRecommend,[data-zhp-column-post]) .ContentItem-title a[data-zhp-label]::before {
+  :is(.TopstoryItem-isRecommend,[data-zhp-column-post]) .ContentItem-title a[data-zhp-label]::before,
+  [data-zhp-layout="search"] .SearchResult-Card :is(.AnswerItem,.ArticleItem) > .ContentItem-title a[href]::before {
     font-size: 12px;
     line-height: 20px;
     margin-right: 7px;
     padding: 0 6px;
   }
 }
-:root[data-theme="dark"] :is(.TopstoryItem-isRecommend,[data-zhp-column-post]) .ContentItem-title a[data-zhp-label]::before {
+:root[data-theme="dark"] :is(.TopstoryItem-isRecommend,[data-zhp-column-post]) .ContentItem-title a[data-zhp-label]::before,
+:root[data-theme="dark"][data-zhp-layout="search"] .SearchResult-Card :is(.AnswerItem,.ArticleItem) > .ContentItem-title a[href]::before {
   color: #c2ccdc;
   background: #2d3440;
 }

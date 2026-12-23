@@ -220,6 +220,35 @@
     if(width==null||width===lastWidth)return;
     lastWidth=width;align();
   });
+  // 搜索覆盖首页时，缓存页的 DOM 仍然 isConnected。返回后不能单凭缓存标记排除可见首页。
+  const paneSelector='[data-parallel-route-pane]';
+  function available(node){
+    const pane=node.closest(paneSelector);
+    if(!pane)return true;
+    if(pane.hidden||pane.getAttribute('aria-hidden')==='true')return false;
+    return pane.dataset.parallelRoutePane!=='stashed'||getComputedStyle(pane).display!=='none';
+  }
+  function live(selector,scope=document){
+    const first=$(selector,scope);
+    if(!first||available(first))return first;
+    return all(selector,scope).find(available);
+  }
+  const rightAside='aside[data-tshape-right-sidebar="true"]';
+  const searchShell='.Search-container,.SearchMain,.Search-main,.SearchSideBar,.Search-side,[data-tshape-right-sidebar]';
+  // 新版首页可能省略原来的两栏容器，也可能在内容列外加一层。
+  // 用推荐流定位整列，保留它上面的发布框，不给单条推荐套版心。
+  function homeColumn(body){
+    if(!body)return;
+    const column=live('.Topstory-mainColumn',body);
+    if(column)return column;
+    const feed=live('.Topstory-recommend,.TopstoryItem-isRecommend',body);
+    if(!feed)return;
+    const parentPane=feed.closest(paneSelector);
+    const pane=body.contains(parentPane)?parentPane:body;
+    let branch=feed;
+    while(branch.parentElement!==pane)branch=branch.parentElement;
+    return branch===feed?pane:branch;
+  }
   // 先识别页面框架。频道布局与推荐数据、登录状态、首批帖子是否到达无关。
   function detect(path,n){
     if(/^\/(?:signin|signup|settings|creator|account|messages|pay|oauth|login)(?:\/|$)/.test(path))return;
@@ -228,27 +257,40 @@
       const article=$('.Post-Main,.Post-RichTextContainer,article.Post');
       return article&&{column:article,c:article,kind:'article',name:'专栏文章'};
     }
-    const c=$('.Topstory-container'),column=c&&$(':scope > .Topstory-mainColumn',c);
-    if(column){
-      const rest=[...c.children].filter(e=>e!==column&&!e.matches('script,style,template'));
+    if(path==='/search'){
+      const c=live('.Search-container');
+      if(c){
+        // 分类和筛选在搜索容器外。新版热搜侧栏在 main 外，旧版在搜索容器内。
+        const column=$('.SearchMain,.Search-main',c)||c;
+        const panel=$('.SearchSideBar,.Search-side',c)||live(rightAside);
+        return {c,column,panel,kind:'search',name:'搜索'};
+      }
+      // 地址已经改变但搜索页尚未挂载时，不能继续固定旧页面的导航。
+      return;
+    }
+    const story=live('.Topstory-container');
+    const column=(story&&$(':scope > .Topstory-mainColumn',story))||(path==='/'&&homeColumn(live('main.App-main')));
+    if(column&&column.parentElement!==document.body){
+      const c=column.parentElement;
+      const rest=[...c.children].filter(e=>e!==column&&!e.matches('script,style,template')&&available(e));
       const panel=rest.find(e=>e.matches('.GlobalSideBar,.Topstory-sideBar')||
         $('.CreatorEntrance,.GlobalSideBar-creator,.New-KfeCollection-CreateSaltCard,[aria-label="边栏锚点"],a[href*="/creator/"]',e))||
-        (rest.length===1&&rest[0].matches('aside,div:has(.Card)')?rest[0]:null);
+        live(rightAside)||
+        (c===story&&rest.length===1&&rest[0].matches('aside,div:has(.Card)')?rest[0]:null);
       return {column,c,kind:'story',name:channels[path]||'动态',panel};
     }
-    const q=$('.Question-mainColumn'),search=$('.Search-container .SearchMain,.Search-container .Search-main');
-    if(q||search){
-      const column=q||search,c=column.parentElement;
-      const panel=$(':scope > .Question-sideColumn,:scope > .SearchSideBar,:scope > .Search-side',c);
-      return {column,c,kind:'split',panel,name:q?'问答':'搜索'};
+    const q=live('.Question-mainColumn');
+    if(q){
+      const c=q.parentElement,panel=$(':scope > .Question-sideColumn',c);
+      return {column:q,c,kind:'split',panel,name:'问答'};
     }
-    const body=$('main.App-main');
+    const body=live('main.App-main');
     if(columnList(path)&&body&&(!n||path!=='/column-square'))return {c:body,column:body,kind:'column',name:'专栏'};
     if(n&&body)return {c:body,column:body,kind:'native',name:channels[path]||'站点导航'};
   }
   function setup(){
     const path=currentPath();
-    const n=all('aside nav').find(x=>$('a[href*="/column-square"],a[href*="/ring-feeds"]',x));
+    const n=all('aside nav').find(x=>available(x)&&$('a[href*="/column-square"],a[href*="/ring-feeds"]',x));
     const page=detect(path,n);
     const routeChanged=path!==route;
     if(routeChanged&&trip?.path!==path){
@@ -281,7 +323,7 @@
     root.toggleAttribute('data-zhp-recommend',path==='/'&&page.kind==='story');
     root.toggleAttribute('data-zhp-list',root.hasAttribute('data-zhp-recommend')||columnList(path));
     main=column;
-    if(page.kind==='split'||page.kind==='story'){
+    if(page.kind==='split'||page.kind==='story'||page.kind==='search'){
       mark(c,'data-zhp-container');mark(main,'data-zhp-column');
       if(shellChanged)trackWidth.observe(c);
     }
@@ -298,7 +340,7 @@
       const aside=n.closest('aside'),row=aside.parentElement;
       if(row!==document.body&&row.contains(main)&&page.kind!=='native'){
         mark(row,'data-zhp-row');
-        for(let e=c.parentElement;e&&e!==row;e=e.parentElement){
+        for(let e=c.parentElement;e&&e!==row&&row.contains(e);e=e.parentElement){
           mark(e,'data-zhp-wide');
         }
       }
@@ -727,7 +769,8 @@
     for(const [card,hidden] of localHides){
       if(!card.isConnected||card.dataset.zhpColumnPost!==hidden.key)hidden.clear();
     }
-    if(currentPath()!==route||main&&!main.isConnected||side&&!side.isConnected||nav&&!nav.isConnected||head&&!head.isConnected){
+    if(currentPath()!==route||main&&!main.isConnected||side&&!side.isConnected||nav&&!nav.isConnected||head&&!head.isConnected||
+        changes.some(c=>c.attributeName==='data-parallel-route-pane'||c.attributeName==='aria-hidden'&&c.target.matches(paneSelector))){
       schedule();
       dirtyCards.clear();return;
     }
@@ -744,6 +787,7 @@
         continue;
       }
       // 列表追加或图片加载不会改变频道外框。推荐页也只更新受影响的帖子。
+      if(layout==='search'&&main!==container&&main.contains(change.target))continue;
       const inColumn=(layout==='story'||layout==='column')&&main.contains(change.target);
       if(inColumn){
         if(trip&&trip.path===route&&change.addedNodes.length)schedule(false);
@@ -774,9 +818,11 @@
       }else if(!controls.contains(change.target)){
         for(const node of [...change.addedNodes,...change.removedNodes]){
           if(node.nodeType!==1)continue;
-          if(node.matches('.TopstoryItem-isRecommend'))dirtyCards.add(node);
-          else if(node.matches('nav,header,aside,main,.Topstory-recommend,.CreatorEntrance,.Topstory-container,.Topstory-mainColumn,.Question-mainColumn,.SearchMain,.Post-Main,.Card')||
-            node.querySelector('.TopstoryItem-isRecommend,aside nav,.CreatorEntrance,.Topstory-container,.Topstory-mainColumn,.Question-mainColumn,.SearchMain,.Search-main,.Post-Main,.Post-RichTextContainer')||
+          if(node.matches('.TopstoryItem-isRecommend')){
+            dirtyCards.add(node);
+            if(route==='/'&&layout!=='story')structural=true;
+          }else if(node.matches('nav,header,aside,main,.Topstory-recommend,.CreatorEntrance,.Topstory-container,.Topstory-mainColumn,.Question-mainColumn,.Post-Main,.Card,'+searchShell)||
+            node.querySelector('.TopstoryItem-isRecommend,.Topstory-recommend,aside nav,.CreatorEntrance,.Topstory-container,.Topstory-mainColumn,.Question-mainColumn,.Post-Main,.Post-RichTextContainer,'+searchShell)||
             change.target===container||nav?.contains(change.target)){
             structural=true;
             if(node.isConnected)for(const c of all('.TopstoryItem-isRecommend',node))dirtyCards.add(c);
@@ -785,6 +831,6 @@
       }
     }
     if(structural||dirtyCards.size)schedule(structural);
-  }).observe(document,{childList:true,subtree:true,attributes:true,attributeFilter:['data-zhp-label','data-zhp-open','data-zhp-column-post']});
+  }).observe(document,{childList:true,subtree:true,attributes:true,attributeFilter:['data-zhp-label','data-zhp-open','data-zhp-column-post','data-parallel-route-pane','aria-hidden']});
   schedule();
 })();

@@ -12,6 +12,7 @@
   margin-inline:0!important;padding-inline:0!important;
 }
 [data-zhp-home] [data-zhp-row] {display:block!important}
+[data-zhp-home] [data-zhp-wide]:has(> [data-zhp-side]){display:block!important}
 [data-zhp-home] [data-zhp-container] {
   display:block!important;padding-right:var(--zhp-pad)!important;transition:padding-right .26s var(--zhp-curve);
 }
@@ -20,12 +21,81 @@
   padding-inline:0!important;margin-inline:auto!important;float:none!important;box-sizing:border-box!important;
 }
 [data-zhp-home] .Topstory-mainColumnCard {width:100%!important;overflow:visible!important}
-[data-zhp-layout="split"] :is(.Question-mainColumn .RichContent-inner .RichText,.SearchMain .RichContent.is-collapsed .RichContent-inner),
+[data-zhp-layout="split"] .Question-mainColumn .RichContent-inner .RichText,
 [data-zhp-layout="article"] :is(.Post-RichText,.Post-RichTextContainer .RichText){
   font-size:18px;line-height:1.92;overflow-wrap:anywhere;
 }
 [data-zhp-layout="article"] :is(.Post-Main,.Post-RichTextContainer){max-width:min(704px,calc(100vw - 40px));margin-inline:auto}
 [data-zhp-layout="split"] .RichContent.is-collapsed .RichContent-inner{font-size:15px;line-height:1.72}
+
+/* 分类栏在搜索容器外单独滚动，固定热搜时两行一起让出空间。 */
+[data-zhp-layout="search"] main :is(:has(> .SearchTabs),.SearchTabs,.SearchTabs-actions){
+  width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important;
+  margin-inline:0!important;padding-inline:0!important;
+}
+[data-zhp-layout="search"] main .SearchTabs{
+  padding-right:var(--zhp-pad)!important;box-shadow:none!important;
+  transition:padding-right .26s var(--zhp-curve);
+}
+[data-zhp-layout="search"] main .SearchTabs-inner,
+[data-zhp-layout="search"] .Search-container[data-zhp-container] > :not([data-zhp-side]){
+  width:var(--zhp-page)!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+  padding-inline:0!important;margin-inline:auto!important;float:none!important;
+}
+[data-zhp-layout="search"] .Search-container > div > [data-zhp-column]{
+  width:100%!important;min-width:0!important;margin-inline:0!important;padding-inline:0!important;float:none!important;
+}
+[data-zhp-layout="search"] main .SearchTabs-actions{
+  display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--zhp-line);
+}
+[data-zhp-layout="search"] main .SearchTabs-actions .Tabs{
+  flex:1;display:flex;justify-content:space-between;gap:15px;min-width:0!important;
+  padding-inline:0!important;margin:0!important;overflow-x:auto;scrollbar-width:thin;white-space:nowrap;
+}
+[data-zhp-layout="search"] main .SearchTabs-actions :is(.Tabs-item,.SearchTabs-customFilterEntry){
+  flex:none;padding-inline:0!important;margin-inline:0!important;
+}
+[data-zhp-layout="search"] main .SearchTabs .Tabs-item a{font-size:15px;color:var(--zhp-muted)}
+[data-zhp-layout="search"] main .SearchTabs .Tabs-item :is(a:hover,a.is-active),
+[data-zhp-layout="search"] main .SearchTabs .Tabs-item[aria-selected=true] a{color:var(--zhp-blue)!important}
+/* 站内跳转的返回按钮原本悬在页面左侧正中，容易压住导航和搜索摘要。 */
+[data-zhp-layout="search"] [data-parallel-route-pane="active"] > div:has(button[aria-label="返回首页"]):not(:has(.Search-container)){
+  position:fixed!important;inset:auto auto 24px 16px!important;transform:none!important;
+  width:max-content!important;max-width:calc(100vw - 32px);height:auto!important;
+}
+[data-zhp-layout="search"] [data-parallel-route-pane="active"] > div:has(> button[aria-label="返回首页"])
+  > :has(button[aria-label="关闭提示"]){
+  position:absolute!important;inset:auto auto calc(100% + 10px) 0!important;
+  max-width:calc(100vw - 32px);box-sizing:border-box;transform:none!important;
+}
+@media(min-width:841px){
+  [data-zhp-layout="search"] [data-zhp-left]{max-height:calc(100dvh - 172px)}
+  :is([data-zhp-layout="story"],[data-zhp-layout="search"]) :is([data-zhp-left],[data-zhp-left]>div){
+    border:none!important;box-shadow:none!important;
+  }
+}
+[data-zhp-layout="search"] .SearchResult-Card{
+  margin:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important;
+  border-bottom:1px solid var(--zhp-line)!important;
+}
+[data-zhp-layout="search"] .SearchResult-Card > .List-item{
+  padding:19px 0!important;border:none!important;
+}
+[data-zhp-layout="search"] .SearchResult-Card .ContentItem-title{
+  color:var(--zhp-ink);font-size:18px!important;line-height:1.5!important;font-weight:650!important;overflow-wrap:anywhere;
+}
+[data-zhp-layout="search"] .SearchResult-Card .RichContent.is-collapsed .RichContent-inner{
+  font-size:15px!important;line-height:1.72!important;overflow-wrap:anywhere;
+}
+[data-zhp-layout="search"] .SearchResult-Card :is(.ContentItem-title,.RichContent.is-collapsed .RichContent-inner) em{
+  color:var(--zhp-blue)!important;font-style:normal;
+}
+[data-zhp-layout="search"] .SearchResult-Card .ContentItem-more{color:var(--zhp-blue);font-size:14px}
+@media(max-width:650px){
+  [data-zhp-layout="search"] main .SearchTabs-actions{gap:12px;padding-left:18px!important}
+  [data-zhp-layout="search"] .SearchResult-Card .ContentItem-title{font-size:17px!important}
+  [data-zhp-layout="search"] .SearchResult-Card > .List-item{padding-block:16px!important}
+}
 [data-zhp-home]:not([data-zhp-list]) :is(.zhp-peel,.zhp-receipt,.zhp-reader){display:none!important}
 [data-zhp-home] header [data-zhp-head]{position:relative!important;left:var(--zhp-shift,0px)!important}
 [data-zhp-home] [data-zhp-brand] {position:relative}
@@ -99,7 +169,7 @@
 .zhp-mobile{display:none}
 
 /* 右侧原有卡片成为可滚动的抽屉。 */
-[data-zhp-home] [data-zhp-container] > [data-zhp-side]{
+[data-zhp-home][data-zhp-layout] [data-zhp-side]{
   position:fixed!important;z-index:23;top:70px!important;right:14px!important;left:auto!important;bottom:auto!important;
   width:var(--zhp-drawer)!important;max-width:none!important;min-width:0!important;margin:0!important;
   padding:36px 12px 18px!important;box-sizing:border-box!important;height:auto!important;max-height:calc(100dvh - 88px)!important;
@@ -110,7 +180,7 @@
 }
 [data-zhp-home] [data-zhp-side]>div{position:static!important;width:100%!important;min-width:0!important;max-width:100%!important}
 [data-zhp-home] [data-zhp-side] .Card{max-width:100%!important;box-sizing:border-box}
-[data-zhp-home][data-zhp-drawer] [data-zhp-container] > [data-zhp-side]{visibility:visible!important;opacity:1;transform:none!important;pointer-events:auto}
+[data-zhp-home][data-zhp-layout][data-zhp-drawer] [data-zhp-side]{visibility:visible!important;opacity:1;transform:none!important;pointer-events:auto}
 .zhp-ui.zhp-edge{position:fixed;z-index:26;right:9px;top:calc(50% - 54px);width:44px;height:108px;transition:right .3s var(--zhp-curve)}
 .zhp-edge .zhp-handle{width:4px;height:55px;background:#a9bada;border-radius:16px;display:grid;place-items:center;transition:width .22s var(--zhp-curve),height .22s var(--zhp-curve),background .18s,box-shadow .18s}
 .zhp-handle svg{opacity:0;color:var(--zhp-blue);font-size:22px;position:absolute;transition:opacity .18s}
@@ -237,6 +307,6 @@
 @media(hover:none){:is(.TopstoryItem-isRecommend,[data-zhp-column-post]) > .zhp-peel{opacity:1;pointer-events:auto;transform:scale(.86)}}
 @media(prefers-reduced-motion:reduce){
   [data-zhp-list] button.ContentItem-more,[data-zhp-list] button.ContentItem-more svg{transition:none!important}
-  [data-zhp-home] :is(.zhp-ui,.zhp-ui *,[data-zhp-side],[data-zhp-left],[data-zhp-entry],[data-zhp-container],.zhp-services),
+  [data-zhp-home] :is(.zhp-ui,.zhp-ui *,[data-zhp-side],[data-zhp-left],[data-zhp-entry],[data-zhp-container],.zhp-services,main .SearchTabs),
   [data-zhp-home] .zhp-receipt::after{transition-duration:0s!important;animation:none!important}
 }
