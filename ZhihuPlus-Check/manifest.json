@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "知乎+ · 沉浸阅读",
+  "version": "0.8.1",
+  "permissions": ["storage"],
+  "background": {"service_worker": "check.js"},
+  "minimum_chrome_version": "111",
+  "icons": {"16":"icon16.png","32":"icon32.png","48":"icon48.png","128":"icon128.png"},
+  "description": "为知乎网页版提供居中阅读、可收起的侧栏、评论预览、文章类型与付费线索提示。第三方独立扩展。",
+  "action": {
+    "default_title": "知乎+ · 沉浸阅读",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.zhihu.com/*"],
+      "exclude_matches": [
+        "https://www.zhihu.com/signin*", "https://www.zhihu.com/signup*", "https://www.zhihu.com/login*", "https://www.zhihu.com/oauth*",
+        "https://www.zhihu.com/settings*", "https://www.zhihu.com/account*", "https://www.zhihu.com/creator*",
+        "https://www.zhihu.com/pay*", "https://www.zhihu.com/messages*"
+      ],
+      "js": ["cards.js"],
+      "css": ["labels.css"],
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    },
+    {
+      "matches": ["https://www.zhihu.com/*", "https://zhuanlan.zhihu.com/p/*"],
+      "exclude_matches": [
+        "https://www.zhihu.com/signin*", "https://www.zhihu.com/signup*", "https://www.zhihu.com/login*", "https://www.zhihu.com/oauth*",
+        "https://www.zhihu.com/settings*", "https://www.zhihu.com/account*", "https://www.zhihu.com/creator*",
+        "https://www.zhihu.com/pay*", "https://www.zhihu.com/messages*"
+      ],
+      "js": ["discussion.js", "home.js", "actions.js"],
+      "css": ["home.css", "discussion.css", "actions.css"],
+      "run_at": "document_end",
+      "world": "ISOLATED"
+    },
+    {
+      "matches": ["https://www.zhihu.com/*"],
+      "exclude_matches": [
+        "https://www.zhihu.com/signin*", "https://www.zhihu.com/signup*", "https://www.zhihu.com/login*", "https://www.zhihu.com/oauth*",
+        "https://www.zhihu.com/settings*", "https://www.zhihu.com/account*", "https://www.zhihu.com/creator*",
+        "https://www.zhihu.com/pay*", "https://www.zhihu.com/messages*"
+      ],
+      "js": ["feed.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}

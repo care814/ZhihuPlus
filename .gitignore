@@ -1,0 +1,25 @@
+# Local prototypes and design sources
+/ZhihuPlus.html
+/SPEC.md
+/design/
+/盐选检测说明.md
+/验证/measure.cjs
+/tests/check-browser.cjs
+/tests/check-home.cjs
+/tests/actions-fixture.cjs
+/tests/discussion-fixture.cjs
+
+# Local development and private publishing drafts
+/.release/
+/node_modules/
+.env
+.env.*
+*.pem
+*.key
+*.crx
+*.zip
+*.log
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db

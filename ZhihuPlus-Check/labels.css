@@ -1,0 +1,83 @@
+/* 用链接上的伪元素显示类型，不改标题文本、点击目标或卡片布局。 */
+:is(.TopstoryItem-isRecommend,[data-zhp-column-post]) .ContentItem-title a[data-zhp-label]::before {
+  content: attr(data-zhp-label);
+  display: inline-block;
+  box-sizing: border-box;
+  vertical-align: 2px;
+  margin-right: 11px;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 22px;
+  letter-spacing: normal;
+  white-space: nowrap;
+  border-radius: 5px;
+  padding: 0 8px;
+  color: #475367;
+  background: #f0f2f5;
+}
+:is(.TopstoryItem-isRecommend,[data-zhp-column-post]) .ContentItem-title a[data-zhp-label="盐选"]::before {
+  color: #a46106;
+  background: #fff1d9;
+}
+:is(.TopstoryItem-isRecommend,[data-zhp-column-post]) .ContentItem-title a[data-zhp-open]::before {
+  vertical-align: 3px;
+}
+@media (max-width: 650px) {
+  :is(.TopstoryItem-isRecommend,[data-zhp-column-post]) .ContentItem-title a[data-zhp-label]::before {
+    font-size: 12px;
+    line-height: 20px;
+    margin-right: 7px;
+    padding: 0 6px;
+  }
+}
+:root[data-theme="dark"] :is(.TopstoryItem-isRecommend,[data-zhp-column-post]) .ContentItem-title a[data-zhp-label]::before {
+  color: #c2ccdc;
+  background: #2d3440;
+}
+:root[data-theme="dark"] :is(.TopstoryItem-isRecommend,[data-zhp-column-post]) .ContentItem-title a[data-zhp-label="盐选"]::before {
+  color: #ffda90;
+  background: #49391e;
+}
+
+/* 高亮跟随推荐卡片，透明覆盖层不会挡住链接，也不改变正文位置。 */
+:is(.TopstoryItem-isRecommend,[data-zhp-column-post]):has(.ContentItem-title a[data-zhp-label]:not([data-zhp-open])) {
+  position: relative;
+  overflow: visible;
+  --zhp-edge: 16px;
+  --zhp-stroke: #c5dfff;
+  --zhp-wash: linear-gradient(112deg, #0066ff07, #086bff0d);
+  --zhp-ease: cubic-bezier(.2,.76,.28,1);
+}
+:is(.TopstoryItem-isRecommend,[data-zhp-column-post]):has(.ContentItem-title a[data-zhp-label]:not([data-zhp-open]))::after {
+  content: "";
+  position: absolute;
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  box-sizing: border-box;
+  inset: 4px calc(-1 * var(--zhp-edge));
+  border: 1px solid var(--zhp-stroke);
+  border-radius: 14px;
+  background: var(--zhp-wash);
+  box-shadow: 0 7px 17px -8px #2f65a933,0 2px 5px #1c487907;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(.992,.976);
+  transition: opacity .19s var(--zhp-ease), transform .24s var(--zhp-ease);
+}
+:is(.TopstoryItem-isRecommend,[data-zhp-column-post]):has(.ContentItem-title a[data-zhp-label]:not([data-zhp-open])):is([data-zhp-hot],:has(:focus-visible),[data-zhp-leaving])::after,
+:root:not([data-zhp-home]) :is(.TopstoryItem-isRecommend,[data-zhp-column-post]):has(.ContentItem-title a[data-zhp-label]:not([data-zhp-open])):hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+:root[data-theme="dark"] :is(.TopstoryItem-isRecommend,[data-zhp-column-post]):has(.ContentItem-title a[data-zhp-label]) {
+  --zhp-stroke: #3d5979;
+  --zhp-wash: linear-gradient(112deg, #77baff09, #77baff14);
+}
+@media (max-width: 840px) {
+  :is(.TopstoryItem-isRecommend,[data-zhp-column-post]):has(.ContentItem-title a[data-zhp-label]:not([data-zhp-open])) { --zhp-edge: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.TopstoryItem-isRecommend,[data-zhp-column-post]):has(.ContentItem-title a[data-zhp-label]:not([data-zhp-open]))::after { transition: none; }
+}

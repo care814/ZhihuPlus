@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知乎+ · 沉浸阅读</title>
+<link rel="stylesheet" href="popup.css">
+<script defer src="popup.js"></script>
+</head>
+<body>
+<header>
+  <img src="icon48.png" width="30" height="30" alt="">
+  <h1>沉浸阅读</h1>
+  <small id="version"></small>
+  <span id="status" role="status">正在连接</span>
+</header>
+<section id="empty" hidden>
+  <h2 id="emptyTitle">先打开知乎推荐页</h2>
+  <p id="emptyText">如果已经打开了知乎，请刷新首页，再点一次扩展图标。</p>
+  <a class="primary" href="https://www.zhihu.com/" target="_blank" rel="noopener noreferrer">打开知乎首页 ↗</a>
+</section>
+<main hidden>
+  <section class="overview">
+    <div class="stats">
+      <div>收起时采样<strong id="seen"></strong></div>
+      <div>已匹配数据<strong id="matched"></strong></div>
+      <div>有付费线索<strong id="marked"></strong></div>
+    </div>
+    <p id="advice"></p>
+    <button id="locate" class="primary" hidden>定位下一条线索</button>
+  </section>
+  <section class="check" hidden>
+    <h2>核对正在读的这篇 <small id="signal"></small></h2>
+    <div class="buttons" role="group" aria-label="按知乎明确显示的来源选择，再次点击可撤销">
+      <button data-kind="salt">盐选</button>
+      <button data-kind="other">其他付费</button>
+      <button data-kind="normal">普通内容</button>
+    </div>
+    <p id="guidance"></p>
+  </section>
+  <section class="results">
+    <h2>展开后核对 <small id="verified"></small></h2>
+    <table>
+      <thead><tr><th>内容来源</th><th>提前有线索</th><th>已核对</th></tr></thead>
+      <tbody>
+      <tr id="salt"><th>盐选</th><td></td><td></td></tr>
+      <tr id="other"><th>其他付费</th><td></td><td></td></tr>
+      <tr id="normal"><th>普通内容</th><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p id="note"></p>
+  </section>
+  <section class="history" aria-label="浏览器会话内的盐选核对">
+    <h2>本次会话 <small id="historyTotal">暂无盐选样本</small></h2>
+    <p id="historyNote">照常阅读即可，展开时会自动核对盐选来源。</p>
+  </section>
+  <footer>
+    <span id="privacy">仅本页统计 · 刷新清空</span>
+    <button id="copy">复制统计</button>
+  </footer>
+  <textarea aria-label="可复制的汇总" id="manualCopy" readonly hidden></textarea>
+</main>
+</body>
+</html>

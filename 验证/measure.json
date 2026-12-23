@@ -1,0 +1,362 @@
+{
+  "sha256": "7d2f178b6d8b84dbf6204c138fb8b2044d084ae1c3668ce66fcffd3ab839241a",
+  "bytes": 3678108,
+  "date": "2026-12-22",
+  "page": {
+    "desktop": {
+      "width": 1408,
+      "height": 1024,
+      "feed": 704,
+      "instances": {
+        "item-1": "回答",
+        "item-2": "专栏",
+        "item-3": "回答",
+        "item-4": "盐选",
+        "item-5": "回答",
+        "item-6": "回答",
+        "item-7": "专栏",
+        "item-8": "回答"
+      }
+    },
+    "narrow": {
+      "width": 650,
+      "height": 1024,
+      "feed": 610,
+      "instances": {
+        "item-1": "回答",
+        "item-2": "专栏",
+        "item-3": "回答",
+        "item-4": "盐选",
+        "item-5": "回答",
+        "item-6": "回答",
+        "item-7": "专栏",
+        "item-8": "回答"
+      }
+    }
+  },
+  "components": {
+    "desktop.answer": {
+      "text": "回答",
+      "fontSize": "13px",
+      "fontWeight": "550",
+      "lineHeight": "22px",
+      "borderRadius": "5px",
+      "marginRight": "11px",
+      "paddingLeft": "8px",
+      "paddingRight": "8px",
+      "paddingTop": "0px",
+      "paddingBottom": "0px",
+      "verticalAlign": "2px",
+      "color": "rgb(71, 83, 103)",
+      "backgroundColor": "rgb(240, 242, 245)",
+      "transitionDuration": "0s",
+      "whiteSpace": "nowrap"
+    },
+    "desktop.column": {
+      "text": "专栏",
+      "fontSize": "13px",
+      "fontWeight": "550",
+      "lineHeight": "22px",
+      "borderRadius": "5px",
+      "marginRight": "11px",
+      "paddingLeft": "8px",
+      "paddingRight": "8px",
+      "paddingTop": "0px",
+      "paddingBottom": "0px",
+      "verticalAlign": "2px",
+      "color": "rgb(71, 83, 103)",
+      "backgroundColor": "rgb(240, 242, 245)",
+      "transitionDuration": "0s",
+      "whiteSpace": "nowrap"
+    },
+    "desktop.salt": {
+      "text": "盐选",
+      "fontSize": "13px",
+      "fontWeight": "550",
+      "lineHeight": "22px",
+      "borderRadius": "5px",
+      "marginRight": "11px",
+      "paddingLeft": "8px",
+      "paddingRight": "8px",
+      "paddingTop": "0px",
+      "paddingBottom": "0px",
+      "verticalAlign": "2px",
+      "color": "rgb(164, 97, 6)",
+      "backgroundColor": "rgb(255, 241, 217)",
+      "transitionDuration": "0s",
+      "whiteSpace": "nowrap"
+    },
+    "desktop.expanded": {
+      "text": "回答",
+      "fontSize": "13px",
+      "fontWeight": "550",
+      "lineHeight": "22px",
+      "borderRadius": "5px",
+      "marginRight": "11px",
+      "paddingLeft": "8px",
+      "paddingRight": "8px",
+      "paddingTop": "0px",
+      "paddingBottom": "0px",
+      "verticalAlign": "3px",
+      "color": "rgb(71, 83, 103)",
+      "backgroundColor": "rgb(240, 242, 245)",
+      "transitionDuration": "0s",
+      "whiteSpace": "nowrap"
+    },
+    "narrow.answer": {
+      "text": "回答",
+      "fontSize": "12px",
+      "fontWeight": "550",
+      "lineHeight": "20px",
+      "borderRadius": "5px",
+      "marginRight": "7px",
+      "paddingLeft": "6px",
+      "paddingRight": "6px",
+      "paddingTop": "0px",
+      "paddingBottom": "0px",
+      "verticalAlign": "2px",
+      "color": "rgb(71, 83, 103)",
+      "backgroundColor": "rgb(240, 242, 245)",
+      "transitionDuration": "0s",
+      "whiteSpace": "nowrap"
+    },
+    "narrow.column": {
+      "text": "专栏",
+      "fontSize": "12px",
+      "fontWeight": "550",
+      "lineHeight": "20px",
+      "borderRadius": "5px",
+      "marginRight": "7px",
+      "paddingLeft": "6px",
+      "paddingRight": "6px",
+      "paddingTop": "0px",
+      "paddingBottom": "0px",
+      "verticalAlign": "2px",
+      "color": "rgb(71, 83, 103)",
+      "backgroundColor": "rgb(240, 242, 245)",
+      "transitionDuration": "0s",
+      "whiteSpace": "nowrap"
+    },
+    "narrow.salt": {
+      "text": "盐选",
+      "fontSize": "12px",
+      "fontWeight": "550",
+      "lineHeight": "20px",
+      "borderRadius": "5px",
+      "marginRight": "7px",
+      "paddingLeft": "6px",
+      "paddingRight": "6px",
+      "paddingTop": "0px",
+      "paddingBottom": "0px",
+      "verticalAlign": "2px",
+      "color": "rgb(164, 97, 6)",
+      "backgroundColor": "rgb(255, 241, 217)",
+      "transitionDuration": "0s",
+      "whiteSpace": "nowrap"
+    },
+    "narrow.expanded": {
+      "text": "回答",
+      "fontSize": "12px",
+      "fontWeight": "550",
+      "lineHeight": "20px",
+      "borderRadius": "5px",
+      "marginRight": "7px",
+      "paddingLeft": "6px",
+      "paddingRight": "6px",
+      "paddingTop": "0px",
+      "paddingBottom": "0px",
+      "verticalAlign": "3px",
+      "color": "rgb(71, 83, 103)",
+      "backgroundColor": "rgb(240, 242, 245)",
+      "transitionDuration": "0s",
+      "whiteSpace": "nowrap"
+    }
+  },
+  "tokens": {
+    "fontSize": {
+      "13px": [
+        "desktop.answer",
+        "desktop.column",
+        "desktop.salt",
+        "desktop.expanded"
+      ],
+      "12px": [
+        "narrow.answer",
+        "narrow.column",
+        "narrow.salt",
+        "narrow.expanded"
+      ]
+    },
+    "fontWeight": {
+      "550": [
+        "desktop.answer",
+        "desktop.column",
+        "desktop.salt",
+        "desktop.expanded",
+        "narrow.answer",
+        "narrow.column",
+        "narrow.salt",
+        "narrow.expanded"
+      ]
+    },
+    "lineHeight": {
+      "22px": [
+        "desktop.answer",
+        "desktop.column",
+        "desktop.salt",
+        "desktop.expanded"
+      ],
+      "20px": [
+        "narrow.answer",
+        "narrow.column",
+        "narrow.salt",
+        "narrow.expanded"
+      ]
+    },
+    "borderRadius": {
+      "5px": [
+        "desktop.answer",
+        "desktop.column",
+        "desktop.salt",
+        "desktop.expanded",
+        "narrow.answer",
+        "narrow.column",
+        "narrow.salt",
+        "narrow.expanded"
+      ]
+    },
+    "marginRight": {
+      "11px": [
+        "desktop.answer",
+        "desktop.column",
+        "desktop.salt",
+        "desktop.expanded"
+      ],
+      "7px": [
+        "narrow.answer",
+        "narrow.column",
+        "narrow.salt",
+        "narrow.expanded"
+      ]
+    },
+    "paddingLeft": {
+      "8px": [
+        "desktop.answer",
+        "desktop.column",
+        "desktop.salt",
+        "desktop.expanded"
+      ],
+      "6px": [
+        "narrow.answer",
+        "narrow.column",
+        "narrow.salt",
+        "narrow.expanded"
+      ]
+    },
+    "paddingRight": {
+      "8px": [
+        "desktop.answer",
+        "desktop.column",
+        "desktop.salt",
+        "desktop.expanded"
+      ],
+      "6px": [
+        "narrow.answer",
+        "narrow.column",
+        "narrow.salt",
+        "narrow.expanded"
+      ]
+    },
+    "paddingTop": {
+      "0px": [
+        "desktop.answer",
+        "desktop.column",
+        "desktop.salt",
+        "desktop.expanded",
+        "narrow.answer",
+        "narrow.column",
+        "narrow.salt",
+        "narrow.expanded"
+      ]
+    },
+    "paddingBottom": {
+      "0px": [
+        "desktop.answer",
+        "desktop.column",
+        "desktop.salt",
+        "desktop.expanded",
+        "narrow.answer",
+        "narrow.column",
+        "narrow.salt",
+        "narrow.expanded"
+      ]
+    },
+    "verticalAlign": {
+      "2px": [
+        "desktop.answer",
+        "desktop.column",
+        "desktop.salt",
+        "narrow.answer",
+        "narrow.column",
+        "narrow.salt"
+      ],
+      "3px": [
+        "desktop.expanded",
+        "narrow.expanded"
+      ]
+    },
+    "color": {
+      "rgb(71, 83, 103)": [
+        "desktop.answer",
+        "desktop.column",
+        "desktop.expanded",
+        "narrow.answer",
+        "narrow.column",
+        "narrow.expanded"
+      ],
+      "rgb(164, 97, 6)": [
+        "desktop.salt",
+        "narrow.salt"
+      ]
+    },
+    "backgroundColor": {
+      "rgb(240, 242, 245)": [
+        "desktop.answer",
+        "desktop.column",
+        "desktop.expanded",
+        "narrow.answer",
+        "narrow.column",
+        "narrow.expanded"
+      ],
+      "rgb(255, 241, 217)": [
+        "desktop.salt",
+        "narrow.salt"
+      ]
+    },
+    "transitionDuration": {
+      "0s": [
+        "desktop.answer",
+        "desktop.column",
+        "desktop.salt",
+        "desktop.expanded",
+        "narrow.answer",
+        "narrow.column",
+        "narrow.salt",
+        "narrow.expanded"
+      ]
+    },
+    "whiteSpace": {
+      "nowrap": [
+        "desktop.answer",
+        "desktop.column",
+        "desktop.salt",
+        "desktop.expanded",
+        "narrow.answer",
+        "narrow.column",
+        "narrow.salt",
+        "narrow.expanded"
+      ]
+    }
+  },
+  "unique": {}
+}

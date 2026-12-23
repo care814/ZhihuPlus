@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>知乎+ · 标题标签试读</title>
+<style>
+*{box-sizing:border-box}
+body{font:15px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;margin:0;color:#202839;background:#fff}
+main{width:min(704px,100% - 48px);margin:0 auto;padding:34px 0}
+header,footer{display:flex;align-items:center;gap:16px;color:#65758c;font-size:13px}
+header{border-bottom:1px solid #e2e9f4;padding-bottom:20px}
+header strong{font:600 25px/1.3 "Microsoft YaHei",sans-serif;color:#0866ff;letter-spacing:-1px}
+header strong sup{font:600 16px/1 Arial}
+header span{padding-left:15px;border-left:1px solid #e2e9f4}
+header button{margin-left:auto}
+button{font:inherit;border:0;padding:0;cursor:pointer;background:transparent;color:#195fc5}
+button:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid #0866ff;outline-offset:4px;border-radius:4px}
+h2{font-size:18px;line-height:1.5;font-weight:650;margin:0 0 7px;overflow-wrap:anywhere}
+a{color:#10151c;text-decoration:none}
+.ContentItem{position:relative;padding:22px 0;border-bottom:1px solid #edf0f4;isolation:isolate}
+.RichContent button{font-size:14px;white-space:nowrap;margin-left:5px}
+.ContentItem-more:after{content:"";display:inline-block;width:6px;height:6px;border:1.5px solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg);margin-left:7px}
+.RichText{line-height:1.92;margin-top:14px;font-size:17px}
+.KfeCollection-AnswerTopCard{color:#936021;background:#fff7e8;display:inline-block;font-size:13px;border-radius:6px;padding:4px 10px;margin-top:8px}
+.RichContent:not(.is-collapsed) button{margin:10px 0 0}
+footer{margin-top:20px;flex-wrap:wrap;gap:8px 20px}
+footer span{margin-left:auto}
+@media(max-width:650px){main{padding:20px 0}.ContentItem{padding:16px 0}h2{font-size:17px}header{gap:10px}header span{padding-left:10px}.RichContent{font-size:14px}footer span{margin-left:0}}
+/* LABELS */
+</style>
+<main>
+<header><strong>知乎<sup>+</sup></strong><span>标题标签试读 · 本地示例</span><button id="reset">恢复示例</button></header>
+<div id="feed"></div>
+<footer><div id="tip">点开第三篇，看看标签如何变化。</div><span id="count" aria-live="polite"></span></footer>
+</main>
+<script>
+'use strict';
+const samples = [
+  ['answer','为什么在火车上，看窗外比看手机更容易出神？','青禾','沿着铁轨向远处看，近处的树一闪而过，远处的山却好像一直和我们同行。','这和运动视差有关。视线越接近地平线，远处景物的位置变化越慢。眼睛在近景和远景之间来回切换，于是相同的路程也有了不同的节奏。'],
+  ['article','住在海边的人，会在什么时间去看海？','鹿与海','到了小城的第三天，我才发现，海边最热闹的时间是天刚亮的那一刻。','卖豆浆的小推车停在堤岸尽头。晨泳的人把毛巾搭在肩上，隔着十几米，已经抬起手向摊主比了一个二。'],
+  ['answer','如果有一天，你收到了十年后的来信？','南风','信封上是我的字迹，邮戳却比今天晚了整整十年。第一句话就让我停在了楼梯口。','“别急着扔掉窗台上那个空花盆。”我走到窗前，那里果然多出了一点新绿。','salt'],
+  ['answer','你有没有在旧书里发现过别人的故事？','灯下','我在旧书店买了一本地图册，里面夹着一张还没寄出去的明信片。','明信片上说，如果你走丢了，就沿着河岸一直走。经过第四座石桥，抬头看一看。','direct'],
+  ['answer','把一句话写短，最难删掉的是什么？','秋秋','往往是那些听起来很有道理，每个人都能说、却谁都不会记住的话。','写下“雨下得很大”，也可以换成“走廊尽头又多了一只接水的桶”。这段文字提到了盐选专栏，但它没有来源标记。']
+];
+const feed=document.querySelector('#feed');
+for(const [i,[type,title,author,summary,body,kind]] of samples.entries()){
+  const id=i+1,answer=type==='answer';
+  const entry=document.createElement('div');
+  entry.className='TopstoryItem-isRecommend';
+  const card=document.createElement('article');
+  card.className='ContentItem '+(answer?'AnswerItem':'ArticleItem');
+  card.id='demo'+id;
+  const h=document.createElement('h2');
+  h.className='ContentItem-title';
+  const link=document.createElement('a');
+  // 本地链接只定位到当前示例。测试用的标题编号由属性读取器提供。
+  link.href='#demo'+id;
+  const sampleURL=answer?'https://www.zhihu.com/question/9/answer/'+id:'https://zhuanlan.zhihu.com/p/'+id;
+  Object.defineProperty(link,'href',{get(){return this.getAttribute('href').startsWith('#') ? sampleURL : this.getAttribute('href')},
+    set(v){this.setAttribute('href',v)}});
+  link.textContent=title;
+  const rich=document.createElement('div');
+  const source=document.createElement('div');
+  source.className='KfeCollection-AnswerTopCard';
+  source.textContent='本回答节选自盐选专栏';
+  function render(open){
+    rich.className='RichContent'+(open?'':' is-collapsed');
+    rich.replaceChildren();
+    if (open&&(kind==='salt'||kind==='direct'))rich.append(source);
+    if (!open&&kind==='direct') {
+      // 模拟收起时已有明确来源的卡片，使用页面内置来源栏。
+      source.className='ContentItem-source';
+      source.textContent='来自盐选专栏';
+      source.style.cssText='font-size:12px;color:#886329;margin-bottom:4px';
+      rich.append(source);
+    }
+    const text=document.createElement(open?'div':'span');
+    text.className=open?'RichText':'excerpt';
+    text.textContent=author+'：'+summary+(open?body:'');
+    const b=document.createElement('button');
+    b.className=open?'ContentItem-rightButton':'ContentItem-more';
+    b.textContent=open?'收起':'阅读全文\u200b';
+    b.onclick=()=>render(!open);
+    rich.append(text,b);
+  }
+  render(false);
+  link.onclick=e=>{e.preventDefault();rich.querySelector('button').click()};
+  if (id===3)rich.addEventListener('click',()=>{
+    document.querySelector('#tip').textContent='收起后，已核实的标签会保留。';
+  },{once:true});
+  h.append(link);card.append(h,rich);entry.append(card);feed.append(entry);
+}
+document.querySelector('#reset').onclick=()=>location.reload();
+const tally={shown:0,missed:0,unknown:0};
+function counts(){
+  document.querySelector('#count').textContent='核实盐选 '+(tally.shown+tally.missed+tally.unknown)+' 次 · 提前提示 '+tally.shown+' 次';
+}
+counts();
+let receive;
+const demoChrome={runtime:{id:'demo',onMessage:{addListener:f=>{receive=f}},sendMessage:async msg=>{
+  tally[msg.bucket]+=msg.delta;counts();return true;
+}}};
+function stats(action='stats',extra={}){
+  let s;
+  receive({app:'zhplus-check',action,...extra},{id:'demo'},r=>{s=r});
+  return s;
+}
+function batch(rows){
+  document.dispatchEvent(new CustomEvent('zhplus:feed-check:v1',{detail:JSON.stringify({source:'list',valid:true,rows})}));
+}
+((chrome,location)=>{
+/* CARDS */
+})(demoChrome,new URL('https://www.zhihu.com/'));
+batch(samples.map(([type],i)=>[type+':'+(i+1),i===2?2:0,false]));
+</script>
+</html>
